@@ -1,8 +1,7 @@
 <?php
 /**
  * Example `get_field_objects()` return value covering every ACF field type,
- * for use in unit tests of ProgressAgenticRag\Indexing\AcfAdapter (see
- * features/ACF/parsing.md for the mapping rules this fixture exercises).
+ * for use in unit tests of ProgressAgenticRag\Indexing\AcfAdapter.
  *
  * Shaped like ACF's real get_field_objects() output: each entry carries
  * 'type'/'label'/'name' metadata alongside its 'value', which is what the

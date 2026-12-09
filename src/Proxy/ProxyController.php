@@ -115,10 +115,15 @@ final class ProxyController {
 	private function respond( array $result ): void {
 		status_header( $result['status'] );
 		foreach ( $result['headers'] as $name => $value ) {
-			header( (string) $name . ': ' . (string) $value, false );
+			header( (string) $name . ': ' . (string) $value, self::replaces_existing_header( (string) $name ) );
 		}
 		echo $result['body']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		exit;
+	}
+
+	/** Content-Type must replace any value sent earlier (theme, host or other plugin), or the first one wins and files render as text/html. */
+	private static function replaces_existing_header( string $name ): bool {
+		return 0 === strcasecmp( $name, 'Content-Type' );
 	}
 
 	private static function has_unsafe_path_bytes( string $value ): bool {

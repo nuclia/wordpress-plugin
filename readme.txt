@@ -2,8 +2,8 @@
 Contributors: progresssoftware
 Tags: search, ai, knowledge-base, rag, indexing
 Requires at least: 6.8
-Tested up to: 7.1
-Stable tag: 1.1.0
+Tested up to: 7.2
+Stable tag: 1.1.1
 Requires PHP: 8.2
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -68,6 +68,12 @@ value is passed as the second argument.
     }, 10, 2 );
 
 == Changelog ==
+
+= 1.1.1 =
+
+* Fix: Files opened from the search widget (PDF, Word, etc.) could render as garbled text when
+  another plugin, theme or host code had already sent a "Content-Type: text/html" header. The
+  proxy now replaces any earlier Content-Type with the upstream one instead of adding a second header.
 
 = 1.1.0 =
 

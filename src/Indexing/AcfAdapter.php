@@ -3,9 +3,6 @@
  * Maps ACF ("Advanced Custom Fields") field data into a plain-text paragraph
  * suitable for indexing alongside a post's primary content.
  *
- * See features/ACF/parsing.md for the field-type mapping decisions this class
- * implements.
- *
  * @package ProgressAgenticRag
  */
 
