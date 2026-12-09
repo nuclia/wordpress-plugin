@@ -175,6 +175,16 @@ final class FrontendProxyTest extends TestCase {
 		self::assertSame( 'trace-1, trace-2', $result['headers']['X-NUCLIA-TRACE-ID'] );
 	}
 
+	public function test_proxy_content_type_replaces_earlier_header_while_other_headers_append(): void {
+		$method_ref = new ReflectionMethod( ProxyController::class, 'replaces_existing_header' );
+		$method_ref->setAccessible( true );
+
+		self::assertTrue( $method_ref->invoke( null, 'Content-Type' ) );
+		self::assertTrue( $method_ref->invoke( null, 'content-type' ) );
+		self::assertFalse( $method_ref->invoke( null, 'X-Nuclia-Upstream-Content-Type' ) );
+		self::assertFalse( $method_ref->invoke( null, 'Content-Disposition' ) );
+	}
+
 	public function test_proxy_coerces_unsafe_upstream_content_types(): void {
 		$GLOBALS['progress_agentic_rag_test_http_responses'][] = [
 			'response' => [
